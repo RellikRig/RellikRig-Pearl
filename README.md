@@ -107,6 +107,7 @@ Grouped settings, the first-run wallet reminder, diagnostics ZIPs, basic charts,
 | Windows x64 | [v1.41 Beta EXE](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/RellikRig-1.41-Windows-x64.exe) | Download and open the unsigned beta executable. |
 | Linux x86-64, including Arch and Debian-based distributions | [v1.41 Beta AppImage](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/RellikRig-1.41-x86_64.AppImage) | Make it executable, then open it. |
 | Ubuntu / Debian amd64 | [v1.41 Beta DEB package](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/rellikrig_1.41_amd64.deb) | Install the package, then open RellikRig. |
+| Headless Ubuntu server x86-64 | [v1.41 Beta headless package](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/RellikRig-Headless-Linux-1.41-beta-x86_64.tar.gz) · [SHA-256](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/SHA256SUMS-HEADLESS.txt) | Follow the [headless installation steps](#headless-ubuntu-installation). |
 
 1. Download the package for your system and verify it against the [Windows checksum](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/SHA256SUMS-WINDOWS.txt) or [Linux checksums](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/SHA256SUMS).
 2. Open **Settings → Pool** and enter your own Pearl receiving address. Review any settings kept from an earlier installation.
@@ -119,6 +120,123 @@ Grouped settings, the first-run wallet reminder, diagnostics ZIPs, basic charts,
 **Default pool:** `stratum+ssl://pearl.rellik.dev:3333`
 
 [Full v1.41 Beta release notes](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.41) · [All releases](https://github.com/RellikRig/RellikRig-Pearl/releases)
+
+### Headless Ubuntu installation
+
+#### Headless web dashboard
+
+Live screenshots of v1.41 Beta controlling two RTX 3070 GPUs from a browser. Mining and AutoTune run on the server and continue when the browser closes.
+
+![RellikRig headless dashboard with live GPU statistics and console](docs/media/headless-dashboard.jpg)
+
+![Headless GPU tuning with saved profiles, current settings and live readings](docs/media/headless-autotune.jpg)
+
+![Headless benchmark history with the selected profile’s saved clock settings](docs/media/headless-benchmarks.jpg)
+
+Run RellikRig on an Ubuntu server and control it from a password-protected web dashboard on your local network. No desktop environment or VNC is required. Mining and AutoTune continue when you close the browser or disconnect SSH.
+
+**Requirements:** Ubuntu 24.04 or newer, x86-64/amd64, a normal account with sudo privileges, and a working NVIDIA driver. Check that `nvidia-smi` lists your GPUs before installing. Reserve the rig's LAN address in your router.
+
+The examples below use username `user` and rig address `192.168.1.***`. Replace `user` and `192.168.1.***` with your actual Ubuntu username and complete rig IP address before running any commands.
+
+**1. Connect from your PC**
+
+```sh
+ssh user@192.168.1.***
+```
+
+<details>
+<summary>First-time Ubuntu SSH or NVIDIA driver setup</summary>
+
+If SSH is not installed, run these commands at the Ubuntu rig's console first:
+
+```sh
+sudo apt update
+sudo apt install -y openssh-server
+sudo systemctl enable --now ssh
+hostname -I
+```
+
+Use the rig's LAN address from `hostname -I` for the SSH connection. See Ubuntu's [OpenSSH instructions](https://ubuntu.com/server/docs/how-to/security/openssh-server/).
+
+If `nvidia-smi` does not list your GPUs because the driver is missing, install Ubuntu's automatically selected driver and reboot:
+
+```sh
+sudo apt install -y ubuntu-drivers-common
+sudo ubuntu-drivers install
+sudo reboot
+```
+
+Reconnect over SSH after the reboot and check `nvidia-smi` again. The GPUs must be physically installed before driver detection. See Ubuntu's [NVIDIA driver guide](https://ubuntu.com/server/docs/how-to/graphics/install-nvidia-drivers/) for driver or Secure Boot troubleshooting.
+
+</details>
+
+**2. Clone the repository on the Ubuntu rig**
+
+Run these commands in the SSH session:
+
+```sh
+sudo apt update
+sudo apt install -y git curl
+git clone --depth 1 https://github.com/RellikRig/RellikRig-Pearl.git
+cd RellikRig-Pearl/headless-web
+```
+
+**3. Install and start the web service**
+
+The Git checkout supplies the installer. It downloads the complete v1.41 Beta headless package from this release, checks its pinned SHA-256, verifies the included files, and runs the Ubuntu installer. The matching mining runtime and tuning helper are included; no local build is needed.
+
+
+Change the address below to the Ubuntu rig's LAN address:
+
+```sh
+sudo sh install.sh --user "$USER" --bind 192.168.1.*** --hostname "$(hostname -s).local"
+systemctl is-active rellikrig-headless.service
+```
+
+The expected result is `active`. The installer enables startup at boot, installs the CLI and authorizes the GPU tuning helper. Enter your sudo password for this one-time administrator setup. The dashboard and miner then run as your normal Ubuntu account; the sudo password is not saved.
+
+**4. Open the dashboard and start mining**
+
+On any PC on the same LAN, open **`https://192.168.1.***`**, or use `https://YOUR-RIG-HOSTNAME.local`. HTTPS uses port 443.
+
+1. Create a dashboard password on the first visit.
+2. Open Settings and enter your wallet, worker name and pool.
+3. Select the GPUs, save settings and click Start miner.
+4. Check the live hashrate and accepted shares.
+
+For AutoTune, open Settings → GPU Tuning, optionally enable Tune all GPUs, select Fastest, Balanced or Efficient under Profile after tuning, then start AutoTune.
+
+Each rig generates its own local certificate. Trust that rig's public certificate on each client to remove browser certificate warnings; see the [local certificate instructions](headless-web/README.md#lan-access-and-local-certificates). No Cloudflare account, public DNS registration or router port forwarding is required. Change the dashboard password in Settings → App. Save diagnostics ZIP is available in Settings.
+
+<details>
+<summary>UFW firewall and SSH controls</summary>
+
+If UFW is active, allow the SSH and HTTPS ports from your actual LAN subnet. These examples assume `192.168.1.0/24`:
+
+```sh
+sudo ufw status
+sudo ufw allow from 192.168.1.0/24 to any port 22 proto tcp
+sudo ufw allow from 192.168.1.0/24 to any port 443 proto tcp
+```
+
+If SSH is blocked, add its rule at the rig's console before connecting. The installer does not change UFW. See Ubuntu's [firewall guide](https://ubuntu.com/server/docs/how-to/security/firewalls/).
+
+Control the existing service over SSH as the normal rig account:
+
+```sh
+rellikrig-cli status
+rellikrig-cli stop
+rellikrig-cli start
+rellikrig-cli pause
+rellikrig-cli resume
+systemctl status rellikrig-headless.service --no-pager
+journalctl -u rellikrig-headless.service -n 100 --no-pager
+```
+
+The installed service restores your saved Start, Pause or Stop choice after a reboot. Closing SSH or the web page does not stop it. For upgrades, retain the existing configuration directory; the default is `~/.config/rellikrig-headless`.
+
+</details>
 
 <details>
 <summary><strong>Earlier Windows, Linux, and macOS downloads</strong></summary>
@@ -248,3 +366,4 @@ Use **Save diagnostics ZIP** or **Submit Diagnostics** in Settings when helpful.
 ---
 
 [Proprietary license and third-party notices](LICENSING.md)
+
