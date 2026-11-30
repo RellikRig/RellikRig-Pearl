@@ -125,6 +125,8 @@ Grouped settings, the first-run wallet reminder, diagnostics ZIPs, basic charts,
 
 Use the current **v1.41 Beta headless r2** package. It fixes fresh RTX 2070 startup, account configuration ownership and background worker startup without an SSH session. The matching SM75 engine and kernels are included.
 
+**RTX 2070 known issue:** A merged-mining check accepted Pearl and NOCK work, then stopped on a native lease-publication lock timeout. Sustained unattended RTX 2070 merge mining remains unqualified; the r2 installation fixes preserve this safety guard.
+
 #### Headless web dashboard
 
 Live screenshots of v1.41 Beta controlling two RTX 3070 GPUs from a browser. Mining and AutoTune run on the server and continue when the browser closes.
