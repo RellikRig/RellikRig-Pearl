@@ -1,4 +1,4 @@
-RellikRig 1.10
+RellikRig v1.41 Beta
 Copyright (c) 2026 RellikRig. All rights reserved.
 
 Permission is granted to download and use the official compiled RellikRig

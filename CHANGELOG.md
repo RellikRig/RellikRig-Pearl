@@ -1,3 +1,15 @@
+# v1.41 Beta — Headless RC3
+
+- Compiled headless backend and native Ubuntu installer, with proprietary application source excluded from the download.
+- Fresh per-card AutoTune measurements, 10-second screening, 60-second finalist verification and stored 30-minute stability benchmarks.
+- Improved thermal restoration, cooldown and intent-aware automatic recovery; fresh critical-temperature default of 85 °C.
+- Optional 100% fan safety at 70 °C on supported NVIDIA cards.
+- Desktop-style NOCK jobs, shared-work rates and confirmed receipts in the terminal.
+- Improved GPU-priority handoff, cleanup visibility, versioned updates and checksum verification.
+- Password-protected LAN dashboard, persistent server-side controls, updated SSH installation instructions and screenshots.
+
+---
+
 # v1.41 Beta — Linux
 
 ## AutoTune fixes

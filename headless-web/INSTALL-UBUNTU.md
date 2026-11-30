@@ -1,6 +1,6 @@
 # Install RellikRig Headless on Ubuntu over SSH
 
-This walkthrough covers a **fresh Ubuntu rig**. The release archive already includes `install.sh`, the mining runtime, GPU helper, web dashboard and CLI.
+This walkthrough covers a **fresh Ubuntu rig**. The release archive already includes the compiled installer, the mining runtime, GPU helper, web dashboard and CLI.
 
 The example uses Ubuntu username **`user`**, server address **`192.168.1.***`**, and LAN subnet **`192.168.1.0/24`**. Replace `user` and `192.168.1.***` with your actual Ubuntu username and complete rig IP address before running any commands. Use its normal account with sudo privileges. These instructions describe a new rig installation.
 
@@ -55,14 +55,14 @@ These are LAN-scoped rules. The installer does not configure UFW. Ubuntu's [fire
 
 Save these two release files in the same folder on your PC:
 
-- `RellikRig-Headless-Linux-1.41-beta-r2-x86_64.tar.gz`
-- `SHA256SUMS-HEADLESS-r2.txt`
+- `RellikRig-Headless-Linux-1.41-beta-rc3-x86_64.tar.gz`
+- `SHA256SUMS-HEADLESS-rc3.txt`
 
 Open a terminal in that folder. For example, if you downloaded them into Downloads:
 
 ```sh
 cd ~/Downloads
-scp RellikRig-Headless-Linux-1.41-beta-r2-x86_64.tar.gz SHA256SUMS-HEADLESS-r2.txt user@192.168.1.***:~/
+scp RellikRig-Headless-Linux-1.41-beta-rc3-x86_64.tar.gz SHA256SUMS-HEADLESS-rc3.txt user@192.168.1.***:~/
 ```
 
 Enter the Ubuntu account's SSH password if requested. This copies both files into that account's home directory on the rig. The `scp` and `ssh` commands also work from Windows PowerShell when the OpenSSH client is installed.
@@ -79,11 +79,11 @@ You are now typing commands on the Ubuntu rig. Stay logged in as the normal acco
 
 ```sh
 cd ~
-sha256sum -c SHA256SUMS-HEADLESS-r2.txt
-tar -xzf RellikRig-Headless-Linux-1.41-beta-r2-x86_64.tar.gz
+sha256sum -c SHA256SUMS-HEADLESS-rc3.txt
+tar -xzf RellikRig-Headless-Linux-1.41-beta-rc3-x86_64.tar.gz
 cd RellikRig-Headless-Linux-1.41-beta-x86_64
 sha256sum -c PACKAGE-SHA256SUMS
-sudo sh install.sh --user user --bind 192.168.1.*** --hostname "$(hostname -s).local"
+sudo ./RellikRig-Headless install --user user --bind 192.168.1.*** --hostname "$(hostname -s).local"
 ```
 
 Both checksum checks should report `OK`. Stop if either reports a mismatch.
@@ -161,12 +161,24 @@ sudo systemctl restart rellikrig-headless.service
 
 ## Upgrading an existing installation
 
-Back up the existing configuration directory, then copy and extract the new release as above. Use the same username, LAN address and configuration directory. The installer stops the existing headless service before replacing runtime files and starts it again afterward.
+Back up the existing configuration directory, then copy and extract the new release as above. Use the same username, LAN address and configuration directory. Before upgrading, press Stop in the dashboard or run `rellikrig-cli stop`. Wait for workers and tuning helpers to finish recovery, then run the installer. RC3 refuses to replace an active miner or unresolved helper. Start mining again after installation.
 
 The default configuration directory for a fresh install is `~/.config/rellikrig-headless`. If the old installation uses a custom directory, include its exact path:
 
 ```sh
-sudo sh install.sh --user user --bind 192.168.1.*** --hostname "$(hostname -s).local" --config-dir /absolute/path/to/existing/config
+sudo ./RellikRig-Headless install --user user --bind 192.168.1.*** --hostname "$(hostname -s).local" --config-dir /absolute/path/to/existing/config
 ```
 
-The installer preserves existing wallet/pool settings, dashboard password and certificates in that directory. The current test installation on RellikServ uses a custom configuration directory; it should not be replaced with the fresh-install default during an upgrade.
+The installer preserves existing wallet/pool settings, dashboard password and certificates in that directory. If your existing installation uses a custom configuration directory, keep that same directory during the upgrade. Priority-broker installations require their coordinated broker maintenance procedure; the ordinary installer refuses to change their pinned service identity.
+
+## Optional fan safety
+
+Add `--fan-safety` to the installation command to install a separate root-owned cooling service for each NVIDIA card whose driver exposes fan controls:
+
+```sh
+sudo ./RellikRig-Headless install --user user --bind 192.168.1.*** --hostname "$(hostname -s).local" --fan-safety
+```
+
+The cooling floor requests 100% fan speed at 70 °C and returns to the driver's automatic policy at 68 °C. It does not change clocks or mining intent. Unsupported fan controls are skipped. It is optional and is not activated by `--stage`. Avoid running a second manual fan controller against the same card.
+
+RC3's fresh dashboard critical-temperature default and fresh experimental SM75 machine ceiling are 85 °C. Existing settings and machine limits are preserved. AutoTune retains its separate, lower 83 °C trial ceiling.

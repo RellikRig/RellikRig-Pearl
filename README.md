@@ -107,7 +107,7 @@ Grouped settings, the first-run wallet reminder, diagnostics ZIPs, basic charts,
 | Windows x64 | [v1.41 Beta EXE](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/RellikRig-1.41-Windows-x64.exe) | Download and open the unsigned beta executable. |
 | Linux x86-64, including Arch and Debian-based distributions | [v1.41 Beta AppImage](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/RellikRig-1.41-x86_64.AppImage) | Make it executable, then open it. |
 | Ubuntu / Debian amd64 | [v1.41 Beta DEB package](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/rellikrig_1.41_amd64.deb) | Install the package, then open RellikRig. |
-| Headless Ubuntu server x86-64 | [v1.41 Beta headless package](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/RellikRig-Headless-Linux-1.41-beta-r2-x86_64.tar.gz) · [SHA-256](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/SHA256SUMS-HEADLESS-r2.txt) | Follow the [headless installation steps](#headless-ubuntu-installation). |
+| Headless Ubuntu server x86-64 | [v1.41 Beta headless package](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/RellikRig-Headless-Linux-1.41-beta-rc3-x86_64.tar.gz) · [SHA-256](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/SHA256SUMS-HEADLESS-rc3.txt) | Follow the [headless installation steps](#headless-ubuntu-installation). |
 
 1. Download the package for your system and verify it against the [Windows checksum](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/SHA256SUMS-WINDOWS.txt) or [Linux checksums](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/SHA256SUMS).
 2. Open **Settings → Pool** and enter your own Pearl receiving address. Review any settings kept from an earlier installation.
@@ -123,9 +123,7 @@ Grouped settings, the first-run wallet reminder, diagnostics ZIPs, basic charts,
 
 ### Headless Ubuntu installation
 
-Use the current **v1.41 Beta headless r2** package. It fixes fresh RTX 2070 startup, account configuration ownership and background worker startup without an SSH session. The matching SM75 engine and kernels are included.
-
-**RTX 2070 known issue:** A merged-mining check accepted Pearl and NOCK work, then stopped on a native lease-publication lock timeout. Sustained unattended RTX 2070 merge mining remains unqualified; the r2 installation fixes preserve this safety guard.
+Use the current **v1.41 Beta headless RC3** compiled package. RC3 adds current AutoTune measurements, verified thermal recovery, desktop-style NOCK terminal jobs/work/receipts, optional fan safety and versioned headless updates. The matching SM75 engine and kernels are included.
 
 #### Headless web dashboard
 
@@ -188,13 +186,18 @@ cd RellikRig-Pearl/headless-web
 
 **3. Install and start the web service**
 
-The Git checkout supplies the installer. It downloads the complete v1.41 Beta headless package from this release, checks its pinned SHA-256, verifies the included files, and runs the Ubuntu installer. The matching mining runtime and tuning helper are included; no local build is needed.
-
+The Git checkout supplies documentation and screenshots. Download the compiled headless package from the existing v1.41 release, verify its checksum and run the included native installer. The mining runtime, SM75 kernels, web backend and tuning helper are included; no local build is needed.
 
 Change the address below to the Ubuntu rig's LAN address:
 
 ```sh
-sudo sh install.sh --user "$USER" --bind 192.168.1.*** --hostname "$(hostname -s).local"
+curl --fail --location --output RellikRig-Headless-Linux-1.41-beta-rc3-x86_64.tar.gz https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/RellikRig-Headless-Linux-1.41-beta-rc3-x86_64.tar.gz
+curl --fail --location --output SHA256SUMS-HEADLESS-rc3.txt https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/SHA256SUMS-HEADLESS-rc3.txt
+sha256sum -c SHA256SUMS-HEADLESS-rc3.txt
+tar -xzf RellikRig-Headless-Linux-1.41-beta-rc3-x86_64.tar.gz
+cd RellikRig-Headless-Linux-1.41-beta-x86_64
+sha256sum -c PACKAGE-SHA256SUMS
+sudo ./RellikRig-Headless install --user "$USER" --bind 192.168.1.*** --hostname "$(hostname -s).local"
 systemctl is-active rellikrig-headless.service
 ```
 
