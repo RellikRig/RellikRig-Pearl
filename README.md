@@ -214,7 +214,7 @@ On any PC on the same LAN, open **`https://192.168.1.***`**, or use `https://YOU
 
 For AutoTune, open Settings → GPU Tuning, optionally enable Tune all GPUs, select Fastest, Balanced or Efficient under Profile after tuning, then start AutoTune.
 
-Each rig generates its own local certificate. Trust that rig's public certificate on each client to remove browser certificate warnings; see the [local certificate instructions](headless-web/README.md#lan-access-and-local-certificates). No Cloudflare account, public DNS registration or router port forwarding is required. Change the dashboard password in Settings → App. Save diagnostics ZIP is available in Settings.
+Each rig generates its own local certificate. Trust that rig's public certificate on each client to remove browser certificate warnings; see the [local certificate instructions](headless-web/README.md#lan-and-certificates). No Cloudflare account, public DNS registration or router port forwarding is required. Change the dashboard password in Settings → App. Save diagnostics ZIP is available in Settings.
 
 <details>
 <summary>UFW firewall and SSH controls</summary>
