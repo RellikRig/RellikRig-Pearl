@@ -12,7 +12,7 @@ For a complete SSH copy-and-install walkthrough, see [Ubuntu installation instru
 
 Requirements: systemd, x86-64 Linux with glibc 2.38 or newer (Ubuntu 24.04 or newer), a working matching NVIDIA driver and `nvidia-smi`. The installer supports Ubuntu/Debian and Arch/Garuda package managers. Keep the selected LAN IP reserved in the router. Use the computer's actual hostname followed by `.local` so Avahi can resolve it.
 
-The distribution archive includes the verified v1.41 AppImage, GPU helper installer, headless adapter, assets, tests and SHA-256 manifests. Stop an existing GUI-controlled miner before installing a second mining service on the same GPUs.
+The distribution archive includes the verified v1.41 AppImage, GPU helper installer, full headless adapter source, assets, tests and SHA-256 manifests. Stop an existing GUI-controlled miner before installing a second mining service on the same GPUs.
 
 ```sh
 cd RellikRig-Headless-Linux-1.41-beta-x86_64

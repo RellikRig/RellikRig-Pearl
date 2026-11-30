@@ -1,6 +1,6 @@
 # Headless beta qualification — 2026-11-29
 
-The headless candidate uses the unchanged published v1.41 Linux controller and AutoTune runner. The web application and CLI share one server-owned process and tuning state. This is a qualified headless beta for the hardware and scope recorded here. No public headless release has been posted.
+The headless candidate uses the unchanged published v1.41 Linux controller and AutoTune runner. The web application and CLI share one server-owned process and tuning state. This is a qualified headless beta for the hardware and scope recorded here. The initial qualification preceded public headless publication.
 
 ## Physical GPU evidence
 
@@ -46,3 +46,11 @@ The web-only follow-up restores separate desktop-style benchmark detail lines fr
 These three static files were deployed atomically to RellikServ while its existing service PID remained unchanged. The live Chrome session displayed both saved RTX 3070 Fastest records with their correct UUIDs and different stored controls (+250/+200 MHz at 270 W, and +200/+50 MHz at 300 W), each with 30:00 measured. Settings visibly contains the diagnostics action and the global footer contains neither diagnostics nor Disconnect. Browser download-event capture timed out, so that browser download is not recorded as a verified export; the existing ZIP/redaction tests cover the unchanged export implementation.
 
 The distribution now includes the Ubuntu SSH copy/install guide. The GitHub README draft includes a Git checkout, verified downloads of the matching published v1.41 runtime/helper, installation, first-password setup and LAN controls. The draft is staged for the headless source publication and has not changed the public README. Native mining binaries, backend logic and the prior physical qualification are unchanged; this follow-up is not a new 30-minute hardware qualification of an entire rebuilt archive.
+
+## Headless packaging revision 2 — fresh RTX 2070 startup
+
+RellikDev exposed clean-install paths the RTX 3070 qualification did not exercise: a root-owned newly created account configuration parent, the missing desktop profile parent used by the managed SM75 controller, missing access to the systemd user bus, private temporary extraction invisible to the separate user service, and HTTPS listener capabilities inherited by the mining controller. The revised installer creates user-owned private configuration parents and a shared private runtime temporary directory, enables the normal user manager without an SSH login, and supplies its explicit runtime/bus environment. PrivateTmp stays enabled. Mining children exec under the same normal UID/PID through setpriv with ambient/inheritable capabilities cleared and no new privileges. The HTTPS server retains only its existing port-binding capability. No kernel, controller, admission rule or GPU cleanup check is changed or bypassed.
+
+The account profile initializer creates only parent directories; the original compiled controller creates its own machine identity and enforces its existing launch checks. Existing profile contents, permissions, credentials and TLS files are preserved. Regression coverage includes fresh account directories, existing configuration preservation, symlink and writable-profile rejection, and the exec boundary's user, PID and capability state. The full local suite contains 237 tests.
+
+RellikDev's RTX 2070 connected to the configured Rellik Pool and produced approximately 40.5–41 TH/s with a pool-accepted Pearl share after these startup fixes. This is a startup/mining check; a 30-minute RTX 2070 AutoTune qualification and live NOCK receipt qualification are not claimed here. The original release archive and checksums remain intact; r2 is a separately named package within the existing v1.41 Beta release.

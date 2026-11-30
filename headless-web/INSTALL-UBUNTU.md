@@ -55,14 +55,14 @@ These are LAN-scoped rules. The installer does not configure UFW. Ubuntu's [fire
 
 Save these two release files in the same folder on your PC:
 
-- `RellikRig-Headless-Linux-1.41-beta-x86_64.tar.gz`
-- `SHA256SUMS`
+- `RellikRig-Headless-Linux-1.41-beta-r2-x86_64.tar.gz`
+- `SHA256SUMS-HEADLESS-r2.txt`
 
 Open a terminal in that folder. For example, if you downloaded them into Downloads:
 
 ```sh
 cd ~/Downloads
-scp RellikRig-Headless-Linux-1.41-beta-x86_64.tar.gz SHA256SUMS user@192.168.1.***:~/
+scp RellikRig-Headless-Linux-1.41-beta-r2-x86_64.tar.gz SHA256SUMS-HEADLESS-r2.txt user@192.168.1.***:~/
 ```
 
 Enter the Ubuntu account's SSH password if requested. This copies both files into that account's home directory on the rig. The `scp` and `ssh` commands also work from Windows PowerShell when the OpenSSH client is installed.
@@ -79,8 +79,8 @@ You are now typing commands on the Ubuntu rig. Stay logged in as the normal acco
 
 ```sh
 cd ~
-sha256sum -c SHA256SUMS
-tar -xzf RellikRig-Headless-Linux-1.41-beta-x86_64.tar.gz
+sha256sum -c SHA256SUMS-HEADLESS-r2.txt
+tar -xzf RellikRig-Headless-Linux-1.41-beta-r2-x86_64.tar.gz
 cd RellikRig-Headless-Linux-1.41-beta-x86_64
 sha256sum -c PACKAGE-SHA256SUMS
 sudo sh install.sh --user user --bind 192.168.1.*** --hostname "$(hostname -s).local"

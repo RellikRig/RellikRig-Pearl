@@ -107,7 +107,7 @@ Grouped settings, the first-run wallet reminder, diagnostics ZIPs, basic charts,
 | Windows x64 | [v1.41 Beta EXE](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/RellikRig-1.41-Windows-x64.exe) | Download and open the unsigned beta executable. |
 | Linux x86-64, including Arch and Debian-based distributions | [v1.41 Beta AppImage](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/RellikRig-1.41-x86_64.AppImage) | Make it executable, then open it. |
 | Ubuntu / Debian amd64 | [v1.41 Beta DEB package](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/rellikrig_1.41_amd64.deb) | Install the package, then open RellikRig. |
-| Headless Ubuntu server x86-64 | [v1.41 Beta headless package](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/RellikRig-Headless-Linux-1.41-beta-x86_64.tar.gz) · [SHA-256](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/SHA256SUMS-HEADLESS.txt) | Follow the [headless installation steps](#headless-ubuntu-installation). |
+| Headless Ubuntu server x86-64 | [v1.41 Beta headless package](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/RellikRig-Headless-Linux-1.41-beta-r2-x86_64.tar.gz) · [SHA-256](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/SHA256SUMS-HEADLESS-r2.txt) | Follow the [headless installation steps](#headless-ubuntu-installation). |
 
 1. Download the package for your system and verify it against the [Windows checksum](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/SHA256SUMS-WINDOWS.txt) or [Linux checksums](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/SHA256SUMS).
 2. Open **Settings → Pool** and enter your own Pearl receiving address. Review any settings kept from an earlier installation.
@@ -122,6 +122,8 @@ Grouped settings, the first-run wallet reminder, diagnostics ZIPs, basic charts,
 [Full v1.41 Beta release notes](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.41) · [All releases](https://github.com/RellikRig/RellikRig-Pearl/releases)
 
 ### Headless Ubuntu installation
+
+Use the current **v1.41 Beta headless r2** package. It fixes fresh RTX 2070 startup, account configuration ownership and background worker startup without an SSH session. The matching SM75 engine and kernels are included.
 
 #### Headless web dashboard
 
