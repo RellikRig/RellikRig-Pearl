@@ -1,13 +1,13 @@
 # RellikRig
 
-**Pearl (PRL) GPU mining with a desktop interface built for everyday PCs and multi-GPU rigs.** Choose which cards mine, see how each one is doing, and use idle-aware mining to make room for gaming and normal PC use.
+**Mining for everyday PCs and multi-GPU rigs, with desktop controls and a web dashboard.** Choose which cards mine, see how each one is doing, and use idle-aware mining to make room for gaming and normal PC use.
 
-**v1.41 Beta for Windows and Linux** includes per-GPU pools, mining controls, and Live Auto Tune. This is the first public Windows release with Auto Tune. Hardware testing varies by platform and GPU; see the results below. The earlier Apple Silicon preview remains available. Optional **NOCK merge mining** is still in beta.
+**v1.51 for Windows and Linux** adds NEB GPU + CPU and QTC (Quantus) mining alongside Pearl + NOCK merge mining. It includes the new web GUI, per-GPU AutoTune and pools, a startup fix, and headless installation over SSH. The earlier Apple Silicon preview remains available.
 
 Multi-GPU support • Live Auto Tune • Per-card pools and stats • Idle-aware mining • System tray controls  
 **0% developer fee** when mining on the official Rellik Pool
 
-[Download v1.41 Beta for Windows and Linux](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.41) · [Earlier Windows/Linux release](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.23b-rc) · [Changelog](CHANGELOG.md) · [Pool Dashboard](https://pearl.rellik.dev)
+[Download v1.51](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.51) · [Install commands](#download-and-quick-start) · [Earlier v1.41 release](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.41) · [Changelog](CHANGELOG.md) · [Pool Dashboard](https://pearl.rellik.dev)
 
 ---
 
@@ -30,7 +30,7 @@ Multi-GPU support • Live Auto Tune • Per-card pools and stats • Idle-aware
 
 ---
 
-### What’s new in v1.4 beta
+### Features and benchmarks introduced in the v1.4 beta
 
 #### Multi-GPU Support — your cards, your choice
 
@@ -100,34 +100,82 @@ Grouped settings, the first-run wallet reminder, diagnostics ZIPs, basic charts,
 
 ### Download and quick start
 
-**Current release — v1.41 Beta**
+**Current release: [RellikRig v1.51](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.51)**
 
-| Platform | Download | How to run |
-|---|---|---|
-| Windows x64 | [v1.41 Beta EXE](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/RellikRig-1.41-Windows-x64.exe) | Download and open the unsigned beta executable. |
-| Linux x86-64, including Arch and Debian-based distributions | [v1.41 Beta AppImage](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/RellikRig-1.41-x86_64.AppImage) | Make it executable, then open it. |
-| Ubuntu / Debian amd64 | [v1.41 Beta DEB package](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/rellikrig_1.41_amd64.deb) | Install the package, then open RellikRig. |
-| Headless Ubuntu server x86-64 | [v1.41 Beta headless package](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/RellikRig-Headless-Linux-1.41-beta-rc3-x86_64.tar.gz) · [SHA-256](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/SHA256SUMS-HEADLESS-rc3.txt) | Follow the [headless installation steps](#headless-ubuntu-installation). |
+[Linux AppImage](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/RellikRig-Desktop-Linux-1.51-r38-LACT-Autostart-x86_64.AppImage) · [Headless Ubuntu/Debian .deb](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/rellikrig-headless-lan_1.51-36_amd64.deb) · [Windows installer](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/RellikRig-Windows-1.51-r36-NEB-Ownership-Fix-x64-Setup.exe) · [SHA-256 checksums](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/SHA256SUMS.txt)
 
-1. Download the package for your system and verify it against the [Windows checksum](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/SHA256SUMS-WINDOWS.txt) or [Linux checksums](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/SHA256SUMS).
-2. Open **Settings → Pool** and enter your own Pearl receiving address. Review any settings kept from an earlier installation.
-3. Use a shared pool for all cards, or turn off **Use one pool for all GPUs** and set each card’s pool. Empty per-card pool fields use the shared primary pool.
-4. Select the GPUs you want to use. Optionally enable Pearl + NOCK and enter your own NOCK receiving address.
-5. Save your settings and click **Start miner**.
+#### Clone the GitHub repository
 
-**To try Auto Tune:** Start mining on the card first, select it under **GPU Tuning**, then choose **Start Auto Tune**. Review the results and compare the saved profiles before choosing one to use.
+The public Git repository contains documentation and screenshots, not the compiled miner. Cloning is optional; use the installers below to run RellikRig.
 
-**Default pool:** `stratum+ssl://pearl.rellik.dev:3333`
+```sh
+git clone --depth 1 https://github.com/RellikRig/RellikRig-Pearl.git
+cd RellikRig-Pearl
+```
 
-[Full v1.41 Beta release notes](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.41) · [All releases](https://github.com/RellikRig/RellikRig-Pearl/releases)
+#### Linux desktop: AppImage (x86-64)
+
+Requires glibc 2.38 or newer and a working NVIDIA driver. Run as your normal user. The last line verifies the download before making it executable and opening it.
+
+```sh
+curl -fLO https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/RellikRig-Desktop-Linux-1.51-r38-LACT-Autostart-x86_64.AppImage
+curl -fLO https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/SHA256SUMS.txt
+grep -F '  RellikRig-Desktop-Linux-1.51-r38-LACT-Autostart-x86_64.AppImage' SHA256SUMS.txt | sha256sum -c - &&
+  chmod +x RellikRig-Desktop-Linux-1.51-r38-LACT-Autostart-x86_64.AppImage &&
+  ./RellikRig-Desktop-Linux-1.51-r38-LACT-Autostart-x86_64.AppImage
+```
+
+#### Windows: installer (x64)
+
+Download and open the Windows installer from the link above, or run this in PowerShell. It checks the download before launching Setup.
+
+```powershell
+$file = 'RellikRig-Windows-1.51-r36-NEB-Ownership-Fix-x64-Setup.exe'
+Invoke-WebRequest -Uri 'https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/RellikRig-Windows-1.51-r36-NEB-Ownership-Fix-x64-Setup.exe' -OutFile $file -ErrorAction Stop
+$sha = (Get-FileHash -Path $file -Algorithm SHA256 -ErrorAction Stop).Hash
+if ($sha -ne 'e6c887ea85af65028834f1feec72924930dc5ebe278513f2248a32c71fe1baa4') { throw 'RellikRig installer checksum mismatch' }
+Start-Process -FilePath (Join-Path $PWD.Path $file) -Wait
+```
+
+After opening the app, go to **Settings → Pool**, select NEB, QTC, or Pearl, and enter your own wallet address for that coin. To merge-mine Pearl + NOCK, configure NOCK under **Settings → Merge Mining**. Select your GPUs, save, and click **Start miner**.
 
 ### Headless Ubuntu installation
 
-Use the current **v1.41 Beta headless RC3** compiled package. RC3 adds current AutoTune measurements, verified thermal recovery, desktop-style NOCK terminal jobs/work/receipts, optional fan safety and versioned headless updates. The matching SM75 engine and kernels are included.
+Install the v1.51 `.deb` on an amd64 Ubuntu 24.04+ server (or compatible Debian-based system with systemd and glibc 2.38+). No desktop, VNC, or Git clone is required.
 
-#### Headless web dashboard
+**1. From your PC, connect over SSH.** Replace `rig` and `192.168.1.50` throughout with the rig’s actual Ubuntu username and private LAN IP.
 
-Live screenshots of v1.41 Beta controlling two RTX 3070 GPUs from a browser. Mining and AutoTune run on the server and continue when the browser closes.
+```sh
+ssh rig@192.168.1.50
+```
+
+If SSH isn’t set up yet, run `sudo apt update && sudo apt install openssh-server` and `sudo systemctl enable --now ssh` at the rig’s console first. Use `hostname -I` to find its LAN IP.
+
+**2. In the SSH session, check the driver, download, verify, and install.** `nvidia-smi` should list your GPUs before you proceed. The package normally picks up your rig account and LAN IP, then starts the dashboard on HTTPS port 443.
+
+```sh
+nvidia-smi
+sudo apt update
+sudo apt install -y curl
+curl -fLO https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/rellikrig-headless-lan_1.51-36_amd64.deb
+curl -fLO https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/SHA256SUMS.txt
+grep -F '  rellikrig-headless-lan_1.51-36_amd64.deb' SHA256SUMS.txt | sha256sum -c - &&
+  sudo apt install ./rellikrig-headless-lan_1.51-36_amd64.deb
+systemctl is-active rellikrig-headless.service
+```
+
+If a fresh install asks you to select an account or LAN address, run the setup command below with your real values. For an existing custom service, follow its own upgrade procedure.
+
+```sh
+sudo rellikrig-headless-lan-setup --user rig --bind 192.168.1.50 --password-in-browser
+systemctl status rellikrig-headless.service --no-pager
+```
+
+**3. Open the dashboard.** Run `sudo -u rig rellikrig-cli setup-code` on the rig for the one-time setup code. In a browser on your LAN, open `https://192.168.1.50`. Verify the installer’s certificate fingerprint before trusting the rig’s local certificate. Enter the setup code and create a password, then configure your wallet and pool and start mining. No router port forwarding is needed.
+
+#### Headless dashboard preview
+
+These screenshots are from v1.41 Beta. The miner continues running when you close the browser or disconnect SSH.
 
 ![RellikRig headless dashboard with live GPU statistics and console](docs/media/headless-dashboard.jpg)
 
@@ -135,115 +183,7 @@ Live screenshots of v1.41 Beta controlling two RTX 3070 GPUs from a browser. Min
 
 ![Headless benchmark history with the selected profile’s saved clock settings](docs/media/headless-benchmarks.jpg)
 
-Run RellikRig on an Ubuntu server and control it from a password-protected web dashboard on your local network. No desktop environment or VNC is required. Mining and AutoTune continue when you close the browser or disconnect SSH.
-
-**Requirements:** Ubuntu 24.04 or newer, x86-64/amd64, a normal account with sudo privileges, and a working NVIDIA driver. Check that `nvidia-smi` lists your GPUs before installing. Reserve the rig's LAN address in your router.
-
-The examples below use username `user` and rig address `192.168.1.***`. Replace `user` and `192.168.1.***` with your actual Ubuntu username and complete rig IP address before running any commands.
-
-**1. Connect from your PC**
-
-```sh
-ssh user@192.168.1.***
-```
-
-<details>
-<summary>First-time Ubuntu SSH or NVIDIA driver setup</summary>
-
-If SSH is not installed, run these commands at the Ubuntu rig's console first:
-
-```sh
-sudo apt update
-sudo apt install -y openssh-server
-sudo systemctl enable --now ssh
-hostname -I
-```
-
-Use the rig's LAN address from `hostname -I` for the SSH connection. See Ubuntu's [OpenSSH instructions](https://ubuntu.com/server/docs/how-to/security/openssh-server/).
-
-If `nvidia-smi` does not list your GPUs because the driver is missing, install Ubuntu's automatically selected driver and reboot:
-
-```sh
-sudo apt install -y ubuntu-drivers-common
-sudo ubuntu-drivers install
-sudo reboot
-```
-
-Reconnect over SSH after the reboot and check `nvidia-smi` again. The GPUs must be physically installed before driver detection. See Ubuntu's [NVIDIA driver guide](https://ubuntu.com/server/docs/how-to/graphics/install-nvidia-drivers/) for driver or Secure Boot troubleshooting.
-
-</details>
-
-**2. Clone the repository on the Ubuntu rig**
-
-Run these commands in the SSH session:
-
-```sh
-sudo apt update
-sudo apt install -y git curl
-git clone --depth 1 https://github.com/RellikRig/RellikRig-Pearl.git
-cd RellikRig-Pearl/headless-web
-```
-
-**3. Install and start the web service**
-
-The Git checkout supplies documentation and screenshots. Download the compiled headless package from the existing v1.41 release, verify its checksum and run the included native installer. The mining runtime, SM75 kernels, web backend and tuning helper are included; no local build is needed.
-
-Change the address below to the Ubuntu rig's LAN address:
-
-```sh
-curl --fail --location --output RellikRig-Headless-Linux-1.41-beta-rc3-x86_64.tar.gz https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/RellikRig-Headless-Linux-1.41-beta-rc3-x86_64.tar.gz
-curl --fail --location --output SHA256SUMS-HEADLESS-rc3.txt https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.41/SHA256SUMS-HEADLESS-rc3.txt
-sha256sum -c SHA256SUMS-HEADLESS-rc3.txt
-tar -xzf RellikRig-Headless-Linux-1.41-beta-rc3-x86_64.tar.gz
-cd RellikRig-Headless-Linux-1.41-beta-x86_64
-sha256sum -c PACKAGE-SHA256SUMS
-sudo ./RellikRig-Headless install --user "$USER" --bind 192.168.1.*** --hostname "$(hostname -s).local"
-systemctl is-active rellikrig-headless.service
-```
-
-The expected result is `active`. The installer enables startup at boot, installs the CLI and authorizes the GPU tuning helper. Enter your sudo password for this one-time administrator setup. The dashboard and miner then run as your normal Ubuntu account; the sudo password is not saved.
-
-**4. Open the dashboard and start mining**
-
-On any PC on the same LAN, open **`https://192.168.1.***`**, or use `https://YOUR-RIG-HOSTNAME.local`. HTTPS uses port 443.
-
-1. Create a dashboard password on the first visit.
-2. Open Settings and enter your wallet, worker name and pool.
-3. Select the GPUs, save settings and click Start miner.
-4. Check the live hashrate and accepted shares.
-
-For AutoTune, open Settings → GPU Tuning, optionally enable Tune all GPUs, select Fastest, Balanced or Efficient under Profile after tuning, then start AutoTune.
-
-Each rig generates its own local certificate. Trust that rig's public certificate on each client to remove browser certificate warnings; see the [local certificate instructions](headless-web/README.md#lan-and-certificates). No Cloudflare account, public DNS registration or router port forwarding is required. Change the dashboard password in Settings → App. Save diagnostics ZIP is available in Settings.
-
-<details>
-<summary>UFW firewall and SSH controls</summary>
-
-If UFW is active, allow the SSH and HTTPS ports from your actual LAN subnet. These examples assume `192.168.1.0/24`:
-
-```sh
-sudo ufw status
-sudo ufw allow from 192.168.1.0/24 to any port 22 proto tcp
-sudo ufw allow from 192.168.1.0/24 to any port 443 proto tcp
-```
-
-If SSH is blocked, add its rule at the rig's console before connecting. The installer does not change UFW. See Ubuntu's [firewall guide](https://ubuntu.com/server/docs/how-to/security/firewalls/).
-
-Control the existing service over SSH as the normal rig account:
-
-```sh
-rellikrig-cli status
-rellikrig-cli stop
-rellikrig-cli start
-rellikrig-cli pause
-rellikrig-cli resume
-systemctl status rellikrig-headless.service --no-pager
-journalctl -u rellikrig-headless.service -n 100 --no-pager
-```
-
-The installed service restores your saved Start, Pause or Stop choice after a reboot. Closing SSH or the web page does not stop it. For upgrades, retain the existing configuration directory; the default is `~/.config/rellikrig-headless`.
-
-</details>
+[v1.51 release notes](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.51) · [Earlier v1.41 headless install guide](headless-web/INSTALL-UBUNTU.md)
 
 <details>
 <summary><strong>Earlier Windows, Linux, and macOS downloads</strong></summary>
@@ -349,7 +289,7 @@ The dashboard shows which GPUs have NOCK jobs. Local shared work may be shown in
 
 ### Important Notes
 
-- **v1.41 Beta includes Windows and Linux downloads.** The Windows executable is unsigned; no new macOS package is included.
+- **v1.51 includes Linux and Windows downloads.** No new macOS package is included.
 - **Auto Tune changes GPU clocks.** Stability checks can catch failed settings, but some driver failures still need a reboot. Recovery is not guaranteed.
 - **Use your own receiving addresses.** Review saved wallet and pool settings before starting.
 - **Use a recent NVIDIA driver** and the tuning controls supported by your card.
