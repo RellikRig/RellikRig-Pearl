@@ -102,7 +102,7 @@ Grouped settings, the first-run wallet reminder, diagnostics ZIPs, basic charts,
 
 **Current release: [RellikRig v1.51](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.51)**
 
-[Linux AppImage](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/RellikRig-Desktop-Linux-1.51-r38-LACT-Autostart-x86_64.AppImage) · [Headless Ubuntu/Debian .deb](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/rellikrig-headless-lan_1.51-36_amd64.deb) · [Windows installer](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/RellikRig-Windows-1.51-r36-NEB-Ownership-Fix-x64-Setup.exe) · [SHA-256 checksums](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/SHA256SUMS.txt)
+[Linux AppImage](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/RellikRig-Desktop-Linux-1.51-r39-x86_64.AppImage) · [Headless Ubuntu/Debian .deb](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/rellikrig-headless-lan_1.51-39_amd64.deb) · [Windows installer](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/RellikRig-Windows-1.51-r36-x64-Setup.exe) · [SHA-256 checksums](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/SHA256SUMS.txt)
 
 #### Clone the GitHub repository
 
@@ -118,11 +118,11 @@ cd RellikRig-Pearl
 Requires glibc 2.38 or newer and a working NVIDIA driver. Run as your normal user. The last line verifies the download before making it executable and opening it.
 
 ```sh
-curl -fLO https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/RellikRig-Desktop-Linux-1.51-r38-LACT-Autostart-x86_64.AppImage
+curl -fLO https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/RellikRig-Desktop-Linux-1.51-r39-x86_64.AppImage
 curl -fLO https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/SHA256SUMS.txt
-grep -F '  RellikRig-Desktop-Linux-1.51-r38-LACT-Autostart-x86_64.AppImage' SHA256SUMS.txt | sha256sum -c - &&
-  chmod +x RellikRig-Desktop-Linux-1.51-r38-LACT-Autostart-x86_64.AppImage &&
-  ./RellikRig-Desktop-Linux-1.51-r38-LACT-Autostart-x86_64.AppImage
+grep -F '  RellikRig-Desktop-Linux-1.51-r39-x86_64.AppImage' SHA256SUMS.txt | sha256sum -c - &&
+  chmod +x RellikRig-Desktop-Linux-1.51-r39-x86_64.AppImage &&
+  ./RellikRig-Desktop-Linux-1.51-r39-x86_64.AppImage
 ```
 
 #### Windows: installer (x64)
@@ -130,8 +130,8 @@ grep -F '  RellikRig-Desktop-Linux-1.51-r38-LACT-Autostart-x86_64.AppImage' SHA2
 Download and open the Windows installer from the link above, or run this in PowerShell. It checks the download before launching Setup.
 
 ```powershell
-$file = 'RellikRig-Windows-1.51-r36-NEB-Ownership-Fix-x64-Setup.exe'
-Invoke-WebRequest -Uri 'https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/RellikRig-Windows-1.51-r36-NEB-Ownership-Fix-x64-Setup.exe' -OutFile $file -ErrorAction Stop
+$file = 'RellikRig-Windows-1.51-r36-x64-Setup.exe'
+Invoke-WebRequest -Uri 'https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/RellikRig-Windows-1.51-r36-x64-Setup.exe' -OutFile $file -ErrorAction Stop
 $sha = (Get-FileHash -Path $file -Algorithm SHA256 -ErrorAction Stop).Hash
 if ($sha -ne 'e6c887ea85af65028834f1feec72924930dc5ebe278513f2248a32c71fe1baa4') { throw 'RellikRig installer checksum mismatch' }
 Start-Process -FilePath (Join-Path $PWD.Path $file) -Wait
@@ -157,21 +157,31 @@ If SSH isn’t set up yet, run `sudo apt update && sudo apt install openssh-serv
 nvidia-smi
 sudo apt update
 sudo apt install -y curl
-curl -fLO https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/rellikrig-headless-lan_1.51-36_amd64.deb
+curl -fLO https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/rellikrig-headless-lan_1.51-39_amd64.deb
 curl -fLO https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/SHA256SUMS.txt
-grep -F '  rellikrig-headless-lan_1.51-36_amd64.deb' SHA256SUMS.txt | sha256sum -c - &&
-  sudo apt install ./rellikrig-headless-lan_1.51-36_amd64.deb
+grep -F '  rellikrig-headless-lan_1.51-39_amd64.deb' SHA256SUMS.txt | sha256sum -c - &&
+  sudo apt install ./rellikrig-headless-lan_1.51-39_amd64.deb
 systemctl is-active rellikrig-headless.service
 ```
 
-If a fresh install asks you to select an account or LAN address, run the setup command below with your real values. For an existing custom service, follow its own upgrade procedure.
+If the service is already active, skip setup. Run the following only when a **fresh install** asks for an account or LAN address. Run it in the Ubuntu SSH session as the normal Linux user who should own the service, not as root. `id -un` shows the account the command will use.
 
 ```sh
-sudo rellikrig-headless-lan-setup --user rig --bind 192.168.1.50 --password-in-browser
-systemctl status rellikrig-headless.service --no-pager
+id -un
+hostname -I
+printf 'Rig LAN IP: '
+IFS= read -r RIG_IP
+sudo rellikrig-headless-lan-setup --user "$(id -un)" --bind "$RIG_IP" --password-in-browser
 ```
 
-**3. Open the dashboard.** Run `sudo -u rig rellikrig-cli setup-code` on the rig for the one-time setup code. In a browser on your LAN, open `https://192.168.1.50`. Verify the installer’s certificate fingerprint before trusting the rig’s local certificate. Enter the setup code and create a password, then configure your wallet and pool and start mining. No router port forwarding is needed.
+For an existing custom service, check the installed package and which program systemd actually starts before using its upgrade procedure. These checks do not restart it:
+
+```sh
+dpkg-query -W rellikrig-headless-lan
+systemctl show rellikrig-headless.service -p User -p ExecStart -p FragmentPath -p DropInPaths
+```
+
+**3. Open the dashboard.** If the dashboard asks for a first-time setup code, run `rellikrig-cli setup-code` as the service account on the rig. Open `https://<rig-LAN-IP>` in a browser on the same LAN. Verify the installer’s certificate fingerprint before trusting the rig’s local certificate. Enter the setup code and create a password, then configure your wallet and pool and start mining. No router port forwarding is needed.
 
 #### Headless dashboard preview
 
